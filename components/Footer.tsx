@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { SITE } from "../lib/site";
 
 const courses = [["Tally & Accounting", "/tally-courses"], ["Computer Basics", "/computer-courses"], ["IT & Web Skills", "/it-courses"]];
@@ -27,7 +27,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="fbar">
-          <span>© {new Date().getFullYear()} {SITE.name}</span>
+          <span>© 2026 {SITE.name}</span>
           <a href="#">Back to top</a>
         </div>
       </footer>
@@ -35,3 +35,4 @@ export default function Footer() {
     </>
   );
 }
+
