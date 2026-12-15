@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { QUIZ } from "../lib/quiz";
 
 const css = `
@@ -22,11 +22,20 @@ export default function Quiz() {
   const done = n >= QUIZ.length;
   const [cat, q, a, b, c, d, ans] = (QUIZ[n] ?? "").split("|");
 
+  // Jawab ke 2 second baad agla sawaal
+  useEffect(() => {
+    if (pick === null) return;
+    const timer = setTimeout(() => {
+      setN(v => v + 1);
+      setPick(null);
+    }, 2000);
+    return () => clearTimeout(timer);
+  }, [pick]);
+
   const choose = (i: number) => {
     setPick(i);
     if (i === Number(ans)) setScore(score + 1);
   };
-  const next = () => { setN(n + 1); setPick(null); };
   const restart = () => { setN(0); setPick(null); setScore(0); };
 
   return (
@@ -59,7 +68,11 @@ export default function Quiz() {
                     {"ABCD"[i]}. {text}
                   </button>
                 ))}
-                {pick !== null && <button className="qz-next" onClick={next}>Aage →</button>}
+                {pick !== null && (
+                  <p role="status" style={{ marginTop: 12, fontWeight: 700 }}>
+                    {pick === Number(ans) ? "✅ Sahi jawab!" : `❌ Galat jawab! Sahi answer: ${[a, b, c, d][Number(ans)]}`}
+                  </p>
+                )}
               </>
             )}
           </div>
