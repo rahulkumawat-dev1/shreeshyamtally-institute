@@ -7,70 +7,83 @@ export const metadata: Metadata = {
 };
 
 const css = `
-.ab-hero{padding:110px max(20px,calc((100% - var(--w))/2));background:radial-gradient(circle at 85% 20%,#29d9ff26,transparent 45%),#071a52;color:#fff}
-.ab-hero small{color:#29d9ff;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
-.ab-hero h1{max-width:18ch;margin-top:14px}
-.ab-hero p{margin-top:18px;max-width:58ch;color:#d6def5}
-.ab-up{animation:ab-up .8s ease both}
-.ab-two{display:grid;grid-template-columns:1fr 1.3fr;gap:56px}
-.ab-list{list-style:none;padding:0;counter-reset:n}
-.ab-row{counter-increment:n;display:grid;grid-template-columns:70px 1fr;padding:26px 0;border-top:1px solid #d9d3c3;position:relative}
-.ab-row::before{content:"0" counter(n);font:700 18px Sora,sans-serif;color:#1d3f9e}
-.ab-row::after{content:"";position:absolute;top:-1px;left:0;height:2px;width:0;background:#29d9ff;transition:width .5s ease}
-.ab-row:hover::after{width:100%}
-.ab-row h3{grid-column:2;color:#071a52}
-.ab-row p{grid-column:2;color:#4b5570}
-.ab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:#d9d3c3;border:1px solid #d9d3c3;margin-top:32px}
-.ab-cell{background:#fff;padding:32px 26px;transition:background .3s,color .3s}
-.ab-cell h3{color:#071a52;margin-bottom:10px;transition:color .3s}
-.ab-cell:hover{background:#071a52;color:#d6def5}
-.ab-cell:hover h3{color:#29d9ff}
-@keyframes ab-up{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
-@supports (animation-timeline:view()){.ab-row,.ab-cell{animation:ab-up both;animation-timeline:view();animation-range:entry 0% entry 60%}}
-@media(max-width:860px){.ab-two{grid-template-columns:1fr;gap:16px}}
-@media(prefers-reduced-motion:reduce){.ab-up,.ab-row,.ab-cell{animation:none}.ab-row::after,.ab-cell{transition:none}}
+.a-hero{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center;padding:96px max(20px,calc((100% - var(--w))/2)) 150px;color:#fff;background:radial-gradient(#29d9ff33 1.3px,transparent 1.5px) 0 0/24px 24px,linear-gradient(120deg,#071a52,#10235e 60%,#1d3f9e)}
+.a-hero h1 em{font-style:normal;color:#29d9ff}
+.a-hero p{margin-top:18px;max-width:52ch;color:#d6def5}
+.a-book{background:#fbf8f1;color:#1b2233;border-radius:8px;padding:28px;box-shadow:12px 12px 0 #29d9ff;animation:a-up .9s ease both}
+.a-book b{display:block;font-family:Sora,sans-serif;border-bottom:2px solid #10235e;padding-bottom:10px}
+.a-book div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #e6dfcc;animation:a-up .6s ease both}
+.a-book strong{color:#1d3f9e;text-align:right}
+.a-stats{position:relative;display:grid;grid-template-columns:repeat(4,1fr);max-width:var(--w);margin:-64px auto 0;background:#fff;border-radius:12px;box-shadow:0 20px 50px #071a5226}
+.a-stats div{padding:28px 20px;text-align:center;border-left:1px solid #eee8d9}
+.a-stats b{display:block;font:800 28px Sora,sans-serif;color:#10235e}
+.a-steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px;border-top:2px solid #d9d3c3}
+.a-step{position:relative;padding:32px 20px 0 0}
+.a-step::before{content:"";position:absolute;top:-10px;left:0;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid #f28a1f;transition:transform .3s}
+.a-step:hover::before{transform:scale(1.4)}
+.a-step h3,.a-area h3{color:#10235e;margin-bottom:8px}
+.a-areas{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:32px}
+.a-area{display:block;text-decoration:none;background:#fff;border-radius:10px;padding:32px;border-bottom:4px solid #10235e;transition:transform .3s,border-color .3s,box-shadow .3s}
+.a-area:hover{transform:translateY(-6px);border-color:#f28a1f;box-shadow:0 16px 32px #071a521f}
+.a-area span{display:block;margin-top:18px;font-weight:600;color:#f28a1f}
+@keyframes a-up{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
+@supports (animation-timeline:view()){.a-step,.a-area{animation:a-up both;animation-timeline:view();animation-range:entry 0% entry 60%}}
+@media(max-width:860px){.a-hero,.a-areas,.a-steps{grid-template-columns:1fr}.a-stats{grid-template-columns:1fr 1fr;margin:-64px 16px 0}.a-steps{border:0;gap:28px}.a-step{border-top:2px solid #d9d3c3}}
+@media(prefers-reduced-motion:reduce){.a-book,.a-book div,.a-step,.a-area{animation:none}.a-area,.a-step::before{transition:none}}
 `;
 
-const values = [
-  ["Practical first", "Every topic is practised on a computer, not just read from notes."],
-  ["Clear language", "Classes are taught in Hindi and English so everyone can follow."],
-  ["Small batches", "Smaller groups mean more personal attention."],
-  ["Close to home", "Classes right in Bhankrota, so you save travel time."],
+const book = [["Location", "Bhankrota, Jaipur"], ["Training", "Offline classroom"], ["Method", "Practical, on computer"], ["Language", "Hindi and English"], ["Duration", "3 or 6 months"]];
+const stats = [["3 & 6", "Month courses"], ["3", "Course areas"], ["2", "Teaching languages"], ["Small", "Batch size"]];
+const steps = [
+  ["Understand", "Each topic is explained in clear, simple language."],
+  ["Practise", "You try it yourself on a computer."],
+  ["Repeat", "Practice continues until the concept clicks."],
+  ["Apply", "Use the skill in a shop, an office or freelance work."],
 ];
-const who = [
-  ["Students", "Add a useful skill alongside school or college."],
-  ["Job seekers", "Prepare for office and accounts roles."],
-  ["Shop owners", "Manage your own books, GST and stock."],
-  ["Freelancers", "Learn web and marketing skills to take on clients."],
+const areas = [
+  ["Tally & Accounting", "Tally Prime, GST and Advanced Excel for real accounting work.", "tally"],
+  ["Computer Basics", "RS-CIT, basic computer and typing for a strong start.", "computer"],
+  ["IT & Web Skills", "Web design, development and digital marketing.", "it"],
 ];
 
 export default function AboutPage() {
   return (
     <main>
       <style>{css}</style>
-      <section className="ab-hero">
-        <small className="ab-up">About Us</small>
-        <h1 className="ab-up">Practical computer education in Bhankrota</h1>
-        <p className="ab-up">Classroom training in Tally, accounting, computer basics and web skills.</p>
+      <section className="a-hero">
+        <div>
+          <h1>Skills you can <em>use at work</em></h1>
+          <p>Shree Shyam Tally Institute is a classroom computer institute in Bhankrota, Jaipur, teaching accounting, computer and web skills.</p>
+        </div>
+        <aside className="a-book">
+          <b>Institute at a glance</b>
+          {book.map(([k, v], i) => <div key={k} style={{ animationDelay: `${0.3 + i * 0.12}s` }}><span>{k}</span><strong>{v}</strong></div>)}
+        </aside>
       </section>
-      <section className="sec ab-two">
-        <h2>Who We Are</h2>
-        <p>Shree Shyam Tally Institute offers hands-on classroom training in Hindi and English. We explain clearly, practise on real computers and repeat until it clicks. Courses run for 3 or 6 months.</p>
+
+      <section className="a-stats">
+        {stats.map(([n, t]) => <div key={t}><b>{n}</b>{t}</div>)}
       </section>
-      <section className="sec alt ab-two">
-        <h2>Why Learn With Us</h2>
-        <ul className="ab-list">
-          {values.map(([title, text]) => <li className="ab-row" key={title}><h3>{title}</h3><p>{text}</p></li>)}
-        </ul>
-      </section>
+
       <section className="sec">
-        <h2>Who Can Join</h2>
-        <div className="ab-grid">
-          {who.map(([title, text]) => <div className="ab-cell" key={title}><h3>{title}</h3><p>{text}</p></div>)}
+        <h2>How You Learn</h2>
+        <p className="sub">A simple method, followed in every course.</p>
+        <div className="a-steps">
+          {steps.map(([t, d]) => <div className="a-step" key={t}><h3>{t}</h3><p>{d}</p></div>)}
         </div>
       </section>
+
+      <section className="sec alt">
+        <h2>What We Teach</h2>
+        <div className="a-areas">
+          {areas.map(([t, d, id]) => (
+            <Link className="a-area" href={`/courses#${id}`} key={id}><h3>{t}</h3><p>{d}</p><span>View courses →</span></Link>
+          ))}
+        </div>
+      </section>
+
       <section className="cta-band">
-        <h2>Ready to start learning?</h2>
+        <h2>Visit us and see the classroom</h2>
         <Link className="btn" href="/courses">View All Courses</Link>
       </section>
     </main>
