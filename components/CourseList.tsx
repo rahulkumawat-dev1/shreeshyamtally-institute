@@ -14,12 +14,18 @@ const css = `
 .cl-card::before{content:"";position:absolute;top:0;left:0;height:3px;width:40px;background:#29d9ff;transition:width .45s ease}
 .cl-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px #071a521f}
 .cl-card:hover::before{width:100%}
+.cl-img{margin:-30px -26px 6px;aspect-ratio:16/9;background-size:cover;background-position:center;transition:transform .5s}
+.cl-card:hover .cl-img{transform:scale(1.06)}
+.cl-card::before{z-index:1}
 .cl-tag{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#1d3f9e}
 .cl-card h3{color:#10235e;font-size:20px}
 .cl-card a{margin-top:auto;align-self:flex-start}
 @keyframes cl-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.cl-in{animation:none}.cl-card,.cl-card::before{transition:none}}
 `;
+
+// Photo ka naam: "Tally Prime (Basic)" -> tally-prime-basic.jpg
+const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 export default function CourseList() {
   const [cat, setCat] = useState("all");
@@ -50,6 +56,8 @@ export default function CourseList() {
         {list.map((c, i) => (
           <div className="cl-in" key={cat + c.name} style={{ animationDelay: `${i * 40}ms` }}>
             <article className="cl-card">
+              <div className="cl-img" role="img" aria-label={c.name}
+                style={{ backgroundImage: `url(/courses/${slug(c.name)}.jpg), url(/courses/_${c.cat}.svg)` }} />
               <span className="cl-tag">{CATEGORIES.find(x => x.id === c.cat)?.name}</span>
               <h3>{c.name}</h3>
               <p>{c.text}</p>
