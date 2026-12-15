@@ -57,7 +57,7 @@ export default function CourseList() {
           <div className="cl-in" key={cat + c.name} style={{ animationDelay: `${i * 40}ms` }}>
             <article className="cl-card">
               <div className="cl-img" role="img" aria-label={c.name}
-                style={{ backgroundImage: `url(/courses/${slug(c.name)}.jpg), url(/courses/_${c.cat}.svg)` }} />
+                style={{ backgroundImage: `url("/courses/${c.image ?? slug(c.name) + ".jpg"}"), url("/courses/_${c.cat}.svg")` }} />
               <span className="cl-tag">{CATEGORIES.find(x => x.id === c.cat)?.name}</span>
               <h3>{c.name}</h3>
               <p>{c.text}</p>
