@@ -52,7 +52,7 @@ export default function Home() {
         <canvas id="hero-dots" aria-hidden="true" />
         <div className="hero-text">
           <p className="tag">Classroom computer institute in Bhankrota, Jaipur</p>
-          <HeroTitle />
+            <HeroTitle />
           <p className="lead">From Tally Prime and GST to Excel, typing and web development. Hands-on classroom training, taught in Hindi and English, in 3 and 6 month courses.</p>
           <div className="cta">
             <Link className="btn lg" href="/contact#enquiry"><L>Book a Free Demo Class</L></Link>
