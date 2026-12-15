@@ -1,13 +1,11 @@
-import type { Metadata } from "next";
+import { getCourses, seo } from "../../lib/data";
 import CourseList from "../../components/CourseList";
 import { SITE } from "../../lib/site";
 
-export const metadata: Metadata = {
-  title: "Courses | Shree Shyam Tally Institute, Bhankrota",
-  description: "Tally, GST, Excel, RS-CIT, typing and web courses in Bhankrota, Jaipur.",
-};
+export const generateMetadata = () => seo("/courses", "Courses | Shree Shyam Tally Institute, Bhankrota", "Tally, GST, Excel, RS-CIT, typing and web courses in Bhankrota, Jaipur.");
 
-export default function CoursesPage() {
+export default async function CoursesPage() {
+  const courses = await getCourses();
   return (
     <main>
       <section className="pagehead">
@@ -15,7 +13,7 @@ export default function CoursesPage() {
         <p>Choose your course. Classroom training in Hindi and English, in 3 and 6 month courses.</p>
       </section>
       <section className="sec">
-        <CourseList />
+        <CourseList courses={courses} />
       </section>
       <section className="cta-band">
         <h2>Not sure which course to choose?</h2>

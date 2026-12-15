@@ -1,30 +1,37 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-import Quiz from "../components/Quiz"; // nayi line 1
+import Quiz from "../components/Quiz";
+import { BASE, get, seo } from "../lib/data";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: "Tally & Computer Courses in Bhankrota, Jaipur | Shree Shyam Tally Institute",
-  description:
-    "Learn Tally Prime, GST, Advanced Excel, RS-CIT, Digital Marketing, Web Designing, Web Development and Typing in Bhankrota, Jaipur. 3 and 6 month classroom courses.",
-};
+type Settings = { gsc_code: string; schema_json: string };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export async function generateMetadata(): Promise<Metadata> {
+  const [s] = await get<Settings>("settings");
+  return {
+    ...(await seo("/", "Tally & Computer Courses in Bhankrota, Jaipur | Shree Shyam Tally Institute",
+      "Learn Tally Prime, GST, Advanced Excel, RS-CIT, Digital Marketing, Web Development and Typing in Bhankrota, Jaipur.")),
+    metadataBase: new URL(BASE),
+    verification: s?.gsc_code ? { google: s.gsc_code } : undefined,
+  };
+}
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const [s] = await get<Settings>("settings");
   return (
     <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Sora:wght@600;700;800&display=swap"
-          rel="stylesheet"
-        />
+        <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
       </head>
       <body>
-        <Header />
+        {s?.schema_json && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: s.schema_json.replace(/</g, "\\u003c") }} />}
+        <Suspense><Header /></Suspense>
         {children}
         <Footer />
-        <Quiz /> {/* nayi line 2 */}
+        <Quiz />
       </body>
     </html>
   );

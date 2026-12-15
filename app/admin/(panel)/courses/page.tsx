@@ -1,5 +1,16 @@
-export const instant = false;
-export default function CoursesPage() {
-  return <div className="admin-page"><div className="page-heading"><div><p className="eyebrow">CONTENT</p><h1>Courses</h1><p className="muted">Manage course details, fees, duration, images and SEO.</p></div><button className="primary-btn" disabled title="Database setup is required first">＋ Add course</button></div>
-  <section className="panel empty-state"><div className="empty-icon">▤</div><h2>Course manager is ready for database connection</h2><p>Next, we will connect this page to a courses table so you can add, edit and publish courses without changing code.</p><span className="status-pill pending">Database not connected</span></section></div>;
+import Manager from "@/components/admin/Manager";
+
+export default function Page() {
+  return (
+    <Manager
+      table="courses" eyebrow="CONTENT" title="Courses" sub="Add, edit or delete the courses shown on your website." addLabel="Add course"
+      titleKey="name" subKey="cat"
+      fields={[
+        { key: "name", label: "Course name", required: true },
+        { key: "cat", label: "Category", type: "select", options: ["tally", "computer", "it"], help: "tally = Tally & Accounting, computer = Computer Basics, it = IT & Web Skills" },
+        { key: "text", label: "Short description" },
+        { key: "image", label: "Course image", type: "image" },
+      ]}
+    />
+  );
 }

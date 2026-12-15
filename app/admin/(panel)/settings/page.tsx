@@ -1,5 +1,13 @@
-export const instant = false;
-export default function SettingsPage() {
-  return <div className="admin-page"><div className="page-heading"><div><p className="eyebrow">CONFIGURATION</p><h1>Website settings</h1><p className="muted">Institute information, analytics and integrations.</p></div></div>
-  <section className="panel"><h2>Integrations</h2><div className="status-row"><span>Supabase authentication</span><span className="status-pill ready">Configured via environment</span></div><div className="status-row"><span>Google Search Console</span><span className="status-pill pending">Setup required</span></div><div className="status-row"><span>Google Analytics 4</span><span className="status-pill pending">Setup required</span></div><p className="hint">Do not paste private keys or service-role keys into public fields.</p></section></div>;
+import Manager from "@/components/admin/Manager";
+
+export default function Page() {
+  return (
+    <Manager
+      table="settings" eyebrow="CONFIGURATION" title="Website settings" sub="Google Search Console and schema." singleton
+      fields={[
+        { key: "gsc_code", label: "Google Search Console code", help: "Paste only the value inside content=\"...\" of the google-site-verification tag." },
+        { key: "schema_json", label: "Schema (JSON-LD)", type: "area", help: "Paste valid JSON-LD. It is added to every page." },
+      ]}
+    />
+  );
 }

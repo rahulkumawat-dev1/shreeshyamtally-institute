@@ -1,5 +1,18 @@
-export const instant = false;
-export default function BlogPage() {
-  return <div className="admin-page"><div className="page-heading"><div><p className="eyebrow">CONTENT</p><h1>Blog posts</h1><p className="muted">Write articles, add images, SEO details and publish.</p></div><button className="primary-btn" disabled title="Database setup is required first">＋ New post</button></div>
-  <section className="panel empty-state"><div className="empty-icon">✎</div><h2>Blog editor is ready for connection</h2><p>We will add a rich editor, draft/publish controls, categories, featured image and search metadata.</p><span className="status-pill pending">Database not connected</span></section></div>;
+import Manager from "@/components/admin/Manager";
+
+export default function Page() {
+  return (
+    <Manager
+      table="posts" eyebrow="CONTENT" title="Blog posts" sub="Write articles. Published posts appear on /blog." addLabel="New post"
+      slugFrom="title"
+      fields={[
+        { key: "title", label: "Title", required: true },
+        { key: "slug", label: "URL slug", required: true, help: "Example: what-is-gst" },
+        { key: "description", label: "SEO description" },
+        { key: "image", label: "Cover image", type: "image" },
+        { key: "content", label: "Article", type: "area", help: "Blank line = new paragraph. Start a line with ## for a heading." },
+        { key: "published", label: "Published", type: "check" },
+      ]}
+    />
+  );
 }

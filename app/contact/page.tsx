@@ -1,11 +1,8 @@
-import type { Metadata } from "next";
+import { seo } from "../../lib/data";
 import ContactForm from "../../components/ContactForm";
 import { SITE } from "../../lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact Us | Shree Shyam Tally Institute, Bhankrota",
-  description: "Contact Shree Shyam Tally Institute in Bhankrota, Jaipur for course enquiries.",
-};
+export const generateMetadata = () => seo("/contact", "Contact Us | Shree Shyam Tally Institute, Bhankrota", "Contact Shree Shyam Tally Institute in Bhankrota, Jaipur for course enquiries.");
 
 const css = `
 .c-hero{padding:80px max(20px,calc((100% - var(--w))/2)) 130px;color:#fff;background:radial-gradient(#29d9ff33 1.3px,transparent 1.5px) 0 0/24px 24px,linear-gradient(120deg,#071a52,#1d3f9e)}

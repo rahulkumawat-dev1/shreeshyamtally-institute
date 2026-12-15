@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const links = [["Home", "/"], ["Courses", "/courses"], ["About", "/about"], ["FAQ", "/faq"], ["Contact", "/contact"]];
+const links = [["Home", "/"], ["Courses", "/courses"], ["About", "/about"], ["FAQ", "/faq"], ["Blog", "/blog"], ["Contact", "/contact"]];
 const close = () => document.body.classList.remove("open");
 
 export default function Header() {

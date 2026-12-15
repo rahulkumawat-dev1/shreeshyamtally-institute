@@ -1,10 +1,7 @@
-import type { Metadata } from "next";
+import { seo } from "../../lib/data";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "About Us | Shree Shyam Tally Institute, Bhankrota",
-  description: "About Shree Shyam Tally Institute, a classroom computer institute in Bhankrota, Jaipur.",
-};
+export const generateMetadata = () => seo("/about", "About Us | Shree Shyam Tally Institute, Bhankrota", "About Shree Shyam Tally Institute, a classroom computer institute in Bhankrota, Jaipur.");
 
 const css = `
 .a-hero{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center;padding:96px max(20px,calc((100% - var(--w))/2)) 150px;color:#fff;background:radial-gradient(#29d9ff33 1.3px,transparent 1.5px) 0 0/24px 24px,linear-gradient(120deg,#071a52,#10235e 60%,#1d3f9e)}

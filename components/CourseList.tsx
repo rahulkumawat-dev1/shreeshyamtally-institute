@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { CATEGORIES, COURSES } from "../lib/courses";
+import { CATEGORIES, type Course } from "../lib/courses";
 import { SITE } from "../lib/site";
 
 const css = `
@@ -27,7 +27,7 @@ const css = `
 // Photo ka naam: "Tally Prime (Basic)" -> tally-prime-basic.jpg
 const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-export default function CourseList() {
+export default function CourseList({ courses }: { courses: Course[] }) {
   const [cat, setCat] = useState("all");
   const [query, setQuery] = useState("");
 
@@ -37,7 +37,7 @@ export default function CourseList() {
     if (CATEGORIES.some(c => c.id === id)) setCat(id);
   }, []);
 
-  const list = COURSES.filter(
+  const list = courses.filter(
     c => (cat === "all" || c.cat === cat) && c.name.toLowerCase().includes(query.trim().toLowerCase())
   );
 
@@ -58,7 +58,7 @@ export default function CourseList() {
             <article className="cl-card">
               <div className="cl-img" role="img" aria-label={c.name}
                 style={{ backgroundImage: [(c as { image?: string }).image, `${slug(c.name)}.jpg`, `${slug(c.name)}.svg`]
-                  .filter(Boolean).map(f => `url("/courses/${f}")`).join(", ") }} />
+                  .filter((f): f is string => !!f).map(f => `url("${f.startsWith("http") ? f : "/courses/" + f}")`).join(", ") }} />
               <span className="cl-tag">{CATEGORIES.find(x => x.id === c.cat)?.name}</span>
               <h3>{c.name}</h3>
               <p>{c.text}</p>
