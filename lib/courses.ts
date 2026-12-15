@@ -8,7 +8,7 @@ export const CATEGORIES = [
 export type Course = { name: string; cat: string; icon: string; text: string; image?: string };
 
 export const COURSES: Course[] = [
-  { name: "Tally Prime (Basic)", cat: "tally", icon: "📒", text: "Learn company, ledger and voucher entry from the start.", image: "C:\Users\HP\Downloads\tally1.png" },
+  { name: "Tally Prime (Basic)", cat: "tally", icon: "📒", text: "Learn company, ledger and voucher entry from the start.", image: "excel.png" },
   { name: "Tally with GST", cat: "tally", icon: "🧾", text: "Sales and purchase entries with GST, plus reports.", image: "excel.png" },
   { name: "Advanced Tally", cat: "tally", icon: "📊", text: "Inventory, bank reconciliation, TDS and payroll basics." , image: "excel.png"},
   { name: "Advanced Excel", cat: "tally", icon: "📈", text: "Formulas, PivotTables and ways to understand data.", image: "excel.png" },
