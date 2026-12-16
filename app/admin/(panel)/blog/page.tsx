@@ -10,7 +10,12 @@ export default function Page() {
         { key: "slug", label: "URL slug", required: true, help: "Example: what-is-gst" },
         { key: "description", label: "SEO description" },
         { key: "image", label: "Cover image", type: "image" },
-        { key: "content", label: "Article", type: "area", help: "Blank line = new paragraph. Start a line with ## for a heading." },
+{
+  key: "content",
+  label: "Article",
+  type: "area",
+  help: "Use Markdown: ## Heading, ### Subheading, **Bold**, *Italic*, - Bullet, 1. Numbered list, [Link](URL)."
+},
         { key: "published", label: "Published", type: "check" },
       ]}
     />
