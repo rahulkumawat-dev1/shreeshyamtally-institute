@@ -9,14 +9,15 @@ import { BASE, get, type Post } from "../../../lib/data";
 
 type Props = { params: Promise<{ slug: string }> };
 
-const find = async (params: Props["params"]) =>
-  (
-    await get<Post>(
-      `posts?published=eq.true&slug=eq.${encodeURIComponent(
-        (await params).slug
-      )}`
-    )
-  )[0];
+const find = async (params: Props["params"]) => {
+  const { slug } = await params;
+
+  const posts = await get<Post>(
+    `posts?select=*&published=eq.true&slug=eq.${encodeURIComponent(slug)}`
+  );
+
+  return posts[0];
+};
 
 export async function generateMetadata({
   params,
