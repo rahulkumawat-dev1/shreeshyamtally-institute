@@ -1,4 +1,13 @@
 "use client";
+import { useEditor, EditorContent } from "@tiptap/react";
+import StarterKit from "@tiptap/starter-kit";
+import Link from "@tiptap/extension-link";
+import Image from "@tiptap/extension-image";
+import Underline from "@tiptap/extension-underline";
+import { Table } from "@tiptap/extension-table";
+import TableRow from "@tiptap/extension-table-row";
+import TableCell from "@tiptap/extension-table-cell";
+import TableHeader from "@tiptap/extension-table-header";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
 
@@ -20,6 +29,71 @@ const css = `
 .mg-row div{flex:1;min-width:0}.mg-row b{display:block}.mg-row small{color:#6a7a96}
 .mg-btn{border:1px solid #d5e2f5;background:#fff;border-radius:8px;padding:8px 12px;font-weight:600;cursor:pointer}
 .mg-del{color:#c0392b}.mg-msg{margin-bottom:14px;font-weight:700;color:#176b3a}.mg-msg.err{color:#c0392b}
+.blog-editor {
+  border: 1px solid #d5e2f5;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.blog-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 12px;
+  background: #f5f8ff;
+  border-bottom: 1px solid #d5e2f5;
+}
+
+.blog-editor-area {
+  min-height: 450px;
+  padding: 22px;
+  outline: none;
+  color: #263449;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.blog-editor-area h1 {
+  font-size: 32px;
+  color: #071a52;
+}
+
+.blog-editor-area h2 {
+  font-size: 26px;
+  color: #071a52;
+}
+
+.blog-editor-area h3 {
+  font-size: 21px;
+  color: #123b80;
+}
+
+.blog-editor-area p {
+  margin-bottom: 16px;
+}
+
+.blog-editor-area ul,
+.blog-editor-area ol {
+  padding-left: 28px;
+}
+
+.blog-editor-area img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.blog-editor-area table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.blog-editor-area th,
+.blog-editor-area td {
+  border: 1px solid #d5e2f5;
+  padding: 10px;
+}
 `;
 
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -36,6 +110,99 @@ function tips(table: string, r: Row) {
     if (!/^## /m.test(r.content || "")) out.push("Add subheadings using ## at the start of a line.");
   }
   return out;
+}
+
+function BlogEditor({
+  value,
+  onChange,
+}: {
+  value: string;
+  onChange: (html: string) => void;
+}) {
+  const editor = useEditor({
+    immediatelyRender: false,
+    extensions: [
+      StarterKit,
+      Underline,
+      Link.configure({
+        openOnClick: false,
+        HTMLAttributes: { target: "_blank", rel: "noopener noreferrer" },
+      }),
+      Image,
+      Table.configure({ resizable: true }),
+      TableRow,
+      TableHeader,
+      TableCell,
+    ],
+    content: value || "",
+    onUpdate: ({ editor }) => {
+      onChange(editor.getHTML());
+    },
+    editorProps: {
+      attributes: {
+        class: "blog-editor-area",
+        spellcheck: "true",
+      },
+    },
+  });
+
+  if (!editor) return <p>Loading editor...</p>;
+
+  const btn = (label: string, action: () => void, active = false) => (
+    <button
+      type="button"
+      className="mg-btn"
+      style={{
+        background: active ? "#071a52" : "#fff",
+        color: active ? "#fff" : "#071a52",
+      }}
+      onClick={action}
+    >
+      {label}
+    </button>
+  );
+
+  return (
+    <div className="blog-editor">
+      <div className="blog-toolbar">
+        {btn("H1", () => editor.chain().focus().toggleHeading({ level: 1 }).run(), editor.isActive("heading", { level: 1 }))}
+        {btn("H2", () => editor.chain().focus().toggleHeading({ level: 2 }).run(), editor.isActive("heading", { level: 2 }))}
+        {btn("H3", () => editor.chain().focus().toggleHeading({ level: 3 }).run(), editor.isActive("heading", { level: 3 }))}
+        {btn("B", () => editor.chain().focus().toggleBold().run(), editor.isActive("bold"))}
+        {btn("I", () => editor.chain().focus().toggleItalic().run(), editor.isActive("italic"))}
+        {btn("U", () => editor.chain().focus().toggleUnderline().run(), editor.isActive("underline"))}
+        {btn("• List", () => editor.chain().focus().toggleBulletList().run(), editor.isActive("bulletList"))}
+        {btn("1. List", () => editor.chain().focus().toggleOrderedList().run(), editor.isActive("orderedList"))}
+        {btn("Quote", () => editor.chain().focus().toggleBlockquote().run(), editor.isActive("blockquote"))}
+
+        {btn("Link", () => {
+          const url = window.prompt("Enter link URL:");
+          if (url) editor.chain().focus().setLink({ href: url }).run();
+        })}
+
+        {btn("Remove Link", () => editor.chain().focus().unsetLink().run())}
+
+        {btn("Image", () => {
+          const url = window.prompt("Enter image URL:");
+          if (url) editor.chain().focus().setImage({ src: url, alt: "Blog image" }).run();
+        })}
+
+        {btn("Table", () => editor.chain().focus().insertTable({
+          rows: 3,
+          cols: 3,
+          withHeaderRow: true,
+        }).run())}
+
+        {btn("Undo", () => editor.chain().focus().undo().run())}
+        {btn("Redo", () => editor.chain().focus().redo().run())}
+      </div>
+
+      <EditorContent editor={editor} />
+      <p style={{ fontSize: 12, color: "#718096", marginTop: 8 }}>
+        Select text and use the toolbar to format your article.
+      </p>
+    </div>
+  );
 }
 
 export default function Manager({ table, eyebrow, title, sub, addLabel, fields, titleKey = "title", subKey, singleton, slugFrom }: Props) {
@@ -110,22 +277,71 @@ export default function Manager({ table, eyebrow, title, sub, addLabel, fields, 
 
       {edit && (
         <form className="panel mg-form" onSubmit={save}>
-          {fields.map(f => (
-            <label key={f.key}>{f.label}
-              {f.type === "area" ? <textarea rows={f.key === "schema_json" ? 12 : 12} value={edit[f.key] ?? ""} onChange={e => set(f.key, e.target.value)} />
-                : f.type === "select" ? <select value={edit[f.key] ?? ""} required onChange={e => set(f.key, e.target.value)}><option value="">Choose…</option>{f.options!.map(o => <option key={o}>{o}</option>)}</select>
-                : f.type === "check" ? <input type="checkbox" style={{ width: 22, height: 22 }} checked={!!edit[f.key]} onChange={e => set(f.key, e.target.checked)} />
-                : f.type === "image" ? (
-                  <>
-                    {edit[f.key] && String(edit[f.key]).startsWith("http") && <img src={edit[f.key]} alt="" style={{ width: 200, borderRadius: 10 }} />}
-                    <input type="file" accept="image/*" onChange={e => upload(f.key, e.target.files?.[0])} />
-                    <input placeholder="or paste an image link" value={edit[f.key] ?? ""} onChange={e => set(f.key, e.target.value)} />
-                  </>
-                ) : <input value={edit[f.key] ?? ""} required={f.required} onChange={e => set(f.key, e.target.value)} />}
-              {f.help && <small>{f.help}</small>}
-            </label>
-          ))}
-          {tips(table, edit).map(t => <p className="mg-tip" key={t}>💡 {t}</p>)}
+         
+{fields.map(f => (
+  <label key={f.key}>
+    {f.label}
+
+    {table === "posts" && f.key === "content" ? (
+      <BlogEditor
+        key={`blog-${edit.id ?? "new"}`}
+        value={edit[f.key] ?? ""}
+        onChange={(html) => set(f.key, html)}
+      />
+    ) : f.type === "area" ? (
+      <textarea
+        rows={12}
+        value={edit[f.key] ?? ""}
+        onChange={(e) => set(f.key, e.target.value)}
+      />
+    ) : f.type === "select" ? (
+      <select
+        value={edit[f.key] ?? ""}
+        required
+        onChange={e => set(f.key, e.target.value)}
+      >
+        <option value="">Choose…</option>
+        {f.options!.map(o => <option key={o}>{o}</option>)}
+      </select>
+    ) : f.type === "check" ? (
+      <input
+        type="checkbox"
+        style={{ width: 22, height: 22 }}
+        checked={!!edit[f.key]}
+        onChange={e => set(f.key, e.target.checked)}
+      />
+    ) : f.type === "image" ? (
+      <>
+        {edit[f.key] && String(edit[f.key]).startsWith("http") && (
+          <img
+            src={edit[f.key]}
+            alt=""
+            style={{ width: 200, borderRadius: 10 }}
+          />
+        )}
+        <input
+          type="file"
+          accept="image/*"
+          onChange={e => upload(f.key, e.target.files?.[0])}
+        />
+        <input
+          placeholder="or paste an image link"
+          value={edit[f.key] ?? ""}
+          onChange={e => set(f.key, e.target.value)}
+        />
+      </>
+    ) : (
+      <input
+        value={edit[f.key] ?? ""}
+        required={f.required}
+        onChange={e => set(f.key, e.target.value)}
+      />
+    )}
+
+    {f.help && <small>{f.help}</small>}
+  </label>
+))}
+                   {tips(table, edit).map(t => <p className="mg-tip" key={t}>💡 {t}</p>)}
           <div style={{ display: "flex", gap: 10 }}>
             <button className="primary-btn" disabled={busy}>{busy ? "Please wait…" : edit.id || singleton ? "Save changes" : "Add"}</button>
             {!singleton && <button type="button" className="mg-btn" onClick={() => setEdit(null)}>Cancel</button>}
