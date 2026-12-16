@@ -11,8 +11,8 @@ type Settings = { gsc_code: string; schema_json: string };
 export async function generateMetadata(): Promise<Metadata> {
   const [s] = await get<Settings>("settings");
   return {
-    ...(await seo("/", "Tally & Computer Courses in Bhankrota, Jaipur | Shree Shyam Tally Institute",
-      "Learn Tally Prime, GST, Advanced Excel, RS-CIT, Digital Marketing, Web Development and Typing in Bhankrota, Jaipur.")),
+    ...(await seo("/", "Shree Shyam Tally Institute | Computer Courses in Jaipur",
+      "Learn Tally Prime with GST, Advanced Excel, RS-CIT, Basic Computer and accounting courses at Shree Shyam Tally Institute, Bhankrota, Jaipur. Join today!")),
     metadataBase: new URL(BASE),
     verification: s?.gsc_code ? { google: s.gsc_code } : undefined,
   };
