@@ -48,7 +48,6 @@ export default function Home() {
   return (
     <main id="top">
       <PageSchema path="/" />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       <section className="hero big">
         <canvas id="hero-dots" aria-hidden="true" />
