@@ -1,3 +1,4 @@
+import PageSchema from "@/components/PageSchema";
 import { seo } from "../../lib/data";
 import ContactForm from "../../components/ContactForm";
 import { SITE } from "../../lib/site";
@@ -27,6 +28,7 @@ export default function ContactPage() {
   const map = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(`${SITE.name}, ${SITE.address}`);
   return (
     <main>
+      <PageSchema path="/contact" />
       <style>{css}</style>
       <section className="c-hero">
         <h1>Contact Us</h1>

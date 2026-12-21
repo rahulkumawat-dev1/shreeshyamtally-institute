@@ -1,3 +1,4 @@
+import PageSchema from "@/components/PageSchema";
 import { seo } from "../../lib/data";
 import FaqList from "../../components/FaqList";
 
@@ -6,6 +7,7 @@ export const generateMetadata = () => seo("/faq", "FAQ | Shree Shyam Tally Insti
 export default function FaqPage() {
   return (
     <main>
+      <PageSchema path="/faq" />
       <FaqList />
     </main>
   );

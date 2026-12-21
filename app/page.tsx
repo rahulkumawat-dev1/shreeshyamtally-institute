@@ -1,3 +1,4 @@
+import PageSchema from "@/components/PageSchema";
 import Link from "next/link";
 import HomeEffects from "../components/HomeEffects";
 import HeroTitle from "../components/HeroTitle";
@@ -46,6 +47,7 @@ const Cards = ({ items }: { items: string[][] }) =>
 export default function Home() {
   return (
     <main id="top">
+      <PageSchema path="/" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       <section className="hero big">

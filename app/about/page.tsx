@@ -1,3 +1,4 @@
+import PageSchema from "@/components/PageSchema";
 import { seo } from "../../lib/data";
 import Link from "next/link";
 
@@ -46,6 +47,7 @@ const areas = [
 export default function AboutPage() {
   return (
     <main>
+      <PageSchema path="/about" />
       <style>{css}</style>
       <section className="a-hero">
         <div>
