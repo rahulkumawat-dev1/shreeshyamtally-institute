@@ -10,6 +10,12 @@ import TableCell from "@tiptap/extension-table-cell";
 import TableHeader from "@tiptap/extension-table-header";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { renderToStaticMarkup } from "react-dom/server";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+
+// purani Markdown posts ko editor ke liye HTML banata hai
+const toHtml = (v: string) => !v || v.trim().startsWith("<") ? v : renderToStaticMarkup(<ReactMarkdown remarkPlugins={[remarkGfm]}>{v}</ReactMarkdown>);
 
 export type Field = { key: string; label: string; type?: "area" | "select" | "check" | "image"; options?: string[]; required?: boolean; help?: string };
 type Row = Record<string, any>;
@@ -23,7 +29,7 @@ const css = `
 .mg-form{display:grid;gap:14px;padding:22px}.mg-form label{display:grid;gap:6px;font-size:13px;font-weight:600}
 .mg-form input:not([type=checkbox]),.mg-form select,.mg-form textarea,.mg-bar input{padding:11px 13px;border:1px solid #d5e2f5;border-radius:10px;font:inherit;background:#fff;width:100%}
 .mg-form small{font-weight:400;color:#6a7a96}
-.mg-tip{background:#fff7e6;border:1px solid #f3d9a4;border-radius:10px;padding:10px 12px;font-size:13px}
+.blog-editor-area ul{list-style:disc}.blog-editor-area ol{list-style:decimal}.blog-editor-area blockquote{border-left:4px solid #29D9FF;padding-left:14px}.mg-tip{background:#fff7e6;border:1px solid #f3d9a4;border-radius:10px;padding:10px 12px;font-size:13px}
 .mg-row{display:flex;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid #e6edf7}
 .mg-row img{width:64px;height:44px;object-fit:cover;border-radius:8px;background:#eef2f9}
 .mg-row div{flex:1;min-width:0}.mg-row b{display:block}.mg-row small{color:#6a7a96}
@@ -107,7 +113,7 @@ function tips(table: string, r: Row) {
   }
   if (table === "posts") {
     if ((r.content || "").split(/\s+/).filter(Boolean).length < 300) out.push("Article is short. Cover the topic in more detail.");
-    if (!/^## /m.test(r.content || "")) out.push("Add subheadings using ## at the start of a line.");
+    if (!/^## |<h2/m.test(r.content || "")) out.push("Add H2 subheadings.");
   }
   return out;
 }
@@ -121,8 +127,9 @@ function BlogEditor({
 }) {
   const editor = useEditor({
     immediatelyRender: false,
+    shouldRerenderOnTransaction: true,
     extensions: [
-      StarterKit,
+      StarterKit.configure({ link: false, underline: false }),
       Underline,
       Link.configure({
         openOnClick: false,
@@ -134,7 +141,7 @@ function BlogEditor({
       TableHeader,
       TableCell,
     ],
-    content: value || "",
+    content: toHtml(value),
     onUpdate: ({ editor }) => {
       onChange(editor.getHTML());
     },
@@ -165,6 +172,8 @@ function BlogEditor({
   return (
     <div className="blog-editor">
       <div className="blog-toolbar">
+        {btn("Paragraph", () => editor.chain().focus().setParagraph().run(), editor.isActive("paragraph"))}
+        {btn("Line", () => editor.chain().focus().setHorizontalRule().run())}
         {btn("H1", () => editor.chain().focus().toggleHeading({ level: 1 }).run(), editor.isActive("heading", { level: 1 }))}
         {btn("H2", () => editor.chain().focus().toggleHeading({ level: 2 }).run(), editor.isActive("heading", { level: 2 }))}
         {btn("H3", () => editor.chain().focus().toggleHeading({ level: 3 }).run(), editor.isActive("heading", { level: 3 }))}
@@ -279,7 +288,7 @@ export default function Manager({ table, eyebrow, title, sub, addLabel, fields, 
         <form className="panel mg-form" onSubmit={save}>
          
 {fields.map(f => (
-  <label key={f.key}>
+  <div key={f.key} style={{ display: "grid", gap: 6, fontSize: 13, fontWeight: 600 }}>
     {f.label}
 
     {table === "posts" && f.key === "content" ? (
@@ -339,7 +348,7 @@ export default function Manager({ table, eyebrow, title, sub, addLabel, fields, 
     )}
 
     {f.help && <small>{f.help}</small>}
-  </label>
+  </div>
 ))}
                    {tips(table, edit).map(t => <p className="mg-tip" key={t}>💡 {t}</p>)}
           <div style={{ display: "flex", gap: 10 }}>

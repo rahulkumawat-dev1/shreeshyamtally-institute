@@ -5,6 +5,7 @@ const nav = [
   { href: "/admin", label: "Dashboard", icon: "▦" },
   { href: "/admin/courses", label: "Courses", icon: "▤" },
   { href: "/admin/blog", label: "Blog posts", icon: "✎" },
+  { href: "/admin/students", label: "Students", icon: "☺" },
   { href: "/admin/seo", label: "SEO manager", icon: "⌕" },
   { href: "/admin/settings", label: "Settings", icon: "⚙" },
 ];

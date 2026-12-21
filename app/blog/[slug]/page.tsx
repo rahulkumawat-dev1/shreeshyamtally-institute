@@ -25,7 +25,7 @@ async function getPost(slug: string) {
 
 export async function generateMetadata({ params }: Props) {
   const post = await getPost((await params).slug);
-  return post ? { title: post.title, description: post.description } : {};
+  return post ? { title: post.seo_title || post.title, description: post.description } : {};
 }
 
 async function Article({ params }: Props) {
@@ -33,10 +33,13 @@ async function Article({ params }: Props) {
   if (!post) notFound();
 
   return (
-    <article className="sec">
+    <article className="sec post">
+      {post.schema_json && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: post.schema_json.replace(/</g, "\\u003c") }} />}
       <h1>{post.title}</h1>
       {post.image && <img src={post.image} alt={post.title} style={{ maxWidth: "100%" }} />}
-      <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.content}</ReactMarkdown>
+      {post.content.trim().startsWith("<")
+        ? <div dangerouslySetInnerHTML={{ __html: post.content }} />
+        : <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.content}</ReactMarkdown>}
     </article>
   );
 }

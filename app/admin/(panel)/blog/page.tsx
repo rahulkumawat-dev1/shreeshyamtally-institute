@@ -8,14 +8,11 @@ export default function Page() {
       fields={[
         { key: "title", label: "Title", required: true },
         { key: "slug", label: "URL slug", required: true, help: "Example: what-is-gst" },
+        { key: "seo_title", label: "SEO title (khaali ho to Title lagega)" },
         { key: "description", label: "SEO description" },
+        { key: "schema_json", label: "Schema (JSON-LD)", type: "area" },
         { key: "image", label: "Cover image", type: "image" },
-{
-  key: "content",
-  label: "Article",
-  type: "area",
-  help: "Use Markdown: ## Heading, ### Subheading, **Bold**, *Italic*, - Bullet, 1. Numbered list, [Link](URL)."
-},
+{ key: "content", label: "Article", type: "area" },
         { key: "published", label: "Published", type: "check" },
       ]}
     />
